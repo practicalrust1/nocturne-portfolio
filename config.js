@@ -42,10 +42,10 @@ window.SITE_CONFIG = {
   music: {
     title: "music",
     subtitle: "a few songs i keep on repeat",
-    embedType: "playlist", // "album" or "playlist"
-    embedId: "", // TODO: your Spotify album or playlist id (leave empty to hide the player)
-    embedName: "",
-    description: "",
+    embedType: "album", // "album" or "playlist"
+    embedId: "64uUQtKfndQguejYmA40lL", // TODO: your Spotify album or playlist id
+    embedName: "My playlist",
+    description: "TODO: describe your music taste.",
     embedHeight: 480,
     openLabel: "open in spotify",
     note: "player powered by spotify"
