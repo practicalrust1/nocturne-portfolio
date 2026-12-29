@@ -7,6 +7,7 @@
  * Everything marked TODO is placeholder content. Replace it with your own.
  *
  * Images can be local paths such as "assets/avatar.png" or full https:// URLs.
+ * To change the Spotify player, edit `music.embedId` (the part after /album/ or /playlist/).
  * To change a project or journal link, edit its `url`.
  */
 window.SITE_CONFIG = {
@@ -36,6 +37,18 @@ window.SITE_CONFIG = {
     url: "",
     expandLabel: "Open full player",
     lyricMessage: "asking the band for the lyric sheet…"
+  },
+
+  music: {
+    title: "music",
+    subtitle: "a few songs i keep on repeat",
+    embedType: "album", // "album" or "playlist"
+    embedId: "64uUQtKfndQguejYmA40lL", // TODO: your Spotify album or playlist id
+    embedName: "My playlist",
+    description: "TODO: describe your music taste.",
+    embedHeight: 480,
+    openLabel: "open in spotify",
+    note: "player powered by spotify"
   },
 
   // Add one object per project. Copy the block below to add more.
