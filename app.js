@@ -454,6 +454,19 @@
     const eqBars = [0, 160, 320, 480, 640]
       .map((delay) => '<span style="animation-delay:' + delay + 'ms"></span>')
       .join("");
+    if (!m.embedId) {
+      return (
+        '<div id="music" class="tab-panel" role="tabpanel" aria-label="music" hidden>' +
+        '<div class="tab-inner"><section class="tab-section">' +
+        '<header class="page-head"><h2>' +
+        esc(m.title) +
+        "</h2><p>" +
+        esc(m.subtitle) +
+        "</p></header>" +
+        '<p class="music-caption">no playlist added yet.</p>' +
+        "</section></div></div>"
+      );
+    }
     return (
       '<div id="music" class="tab-panel" role="tabpanel" aria-label="music" hidden>' +
       '<div class="tab-inner"><section class="tab-section">' +
