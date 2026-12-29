@@ -1496,7 +1496,7 @@
     if (CFG.site && CFG.site.background) {
       document.documentElement.style.setProperty("--site-bg", CFG.site.background);
     }
-    document.title = (CFG.site && CFG.site.title) || "shinoholic";
+    document.title = (CFG.site && CFG.site.title) || "portfolio";
     const metaDescription = document.querySelector('meta[name="description"]');
     if (metaDescription && CFG.site && CFG.site.description) {
       metaDescription.setAttribute("content", CFG.site.description);
