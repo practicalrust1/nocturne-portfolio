@@ -7,7 +7,7 @@
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
 
-  const TABS = ["home", "music", "projects", "journal", "more"];
+  const TABS = ["home", "projects", "journal", "more"];
 
   const state = {
     tab: "home",
@@ -364,7 +364,6 @@
   function renderHeader() {
     const items = [
       { id: "home", label: "home", icon: "home", href: "./" },
-      { id: "music", label: "music", icon: "music", href: "?tab=music" },
       { id: "projects", label: "projects", icon: "folder", href: "?tab=projects" },
       { id: "journal", label: "journal", icon: "journal", href: "?tab=journal" },
       { id: "more", label: "more", icon: "dots", href: "?tab=more" }
@@ -435,65 +434,6 @@
       '<p class="home-clock"><span id="live-clock">' +
       localClock() +
       "</span></p>" +
-      "</section></div></div>"
-    );
-  }
-
-  /* ---------- music (spotify embed) ---------- */
-  function renderMusic() {
-    const m = CFG.music;
-    const embedType = m.embedType === "playlist" ? "playlist" : "album";
-    const embedId = encodeURIComponent(m.embedId);
-    const embedSrc =
-      "https://open.spotify.com/embed/" +
-      embedType +
-      "/" +
-      embedId +
-      "?utm_source=generator&amp;theme=0";
-    const openUrl = "https://open.spotify.com/" + embedType + "/" + embedId;
-    const eqBars = [0, 160, 320, 480, 640]
-      .map((delay) => '<span style="animation-delay:' + delay + 'ms"></span>')
-      .join("");
-    return (
-      '<div id="music" class="tab-panel" role="tabpanel" aria-label="music" hidden>' +
-      '<div class="tab-inner"><section class="tab-section">' +
-      '<header class="page-head"><h2>' +
-      esc(m.title) +
-      "</h2><p>" +
-      esc(m.subtitle) +
-      "</p></header>" +
-      '<div class="music-shell">' +
-      '<div class="spotify-top">' +
-      '<span class="spotify-name">' +
-      esc(m.embedName) +
-      "</span>" +
-      '<span class="spotify-eq" aria-hidden="true">' +
-      eqBars +
-      "</span>" +
-      "</div>" +
-      '<iframe class="spotify-frame" title="Spotify player — ' +
-      esc(m.embedName) +
-      '" src="' +
-      embedSrc +
-      '" width="100%" height="' +
-      Number(m.embedHeight) +
-      '" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>' +
-      '<div class="spotify-foot">' +
-      '<p class="spotify-note">' +
-      esc(m.note) +
-      "</p>" +
-      '<a class="spotify-open" href="' +
-      openUrl +
-      '" target="_blank" rel="noopener noreferrer"><span>' +
-      esc(m.openLabel) +
-      "</span>" +
-      icon("arrowUpRight") +
-      "</a>" +
-      "</div>" +
-      "</div>" +
-      '<p class="music-caption">' +
-      esc(m.description) +
-      "</p>" +
       "</section></div></div>"
     );
   }
@@ -1513,7 +1453,7 @@
 
     renderHeader();
     $("#tabs").innerHTML =
-      renderHome() + renderMusic() + renderProjects() + renderJournal() + renderMorePanel();
+      renderHome() + renderProjects() + renderJournal() + renderMorePanel();
 
     bindEvents();
     bindSwipe();
