@@ -6,22 +6,22 @@
  *
  * Everything marked TODO is placeholder content. Replace it with your own.
  *
- * Images can be local paths such as "assets/avatar.png" or full https:// URLs.
+ * Images can be local paths such as "assets/avatar.webp" or full https:// URLs.
  * To change the Spotify player, edit `music.embedId` (the part after /album/ or /playlist/).
  * To change a project or journal link, edit its `url`.
  */
 window.SITE_CONFIG = {
   site: {
-    title: "your name", // TODO
+    title: "practical",
     description: "TODO: one sentence about what you do.",
     frameColor: "#111113",
     background: "#09090b"
   },
 
   profile: {
-    name: "your name", // TODO
+    name: "practical",
     handle: "@yourhandle", // TODO
-    avatar: "assets/avatar.png", // TODO: replace this file with your own photo
+    avatar: "assets/avatar.webp",
     status: "online", // dnd | online | idle | offline
     // Optional: your Discord user id to show live status via Lanyard (https://github.com/Phineas/lanyard).
     // Leave empty to use the static name, handle, avatar and status above.

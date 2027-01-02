@@ -36,7 +36,7 @@ app.js
 config.js
 vercel.json
 assets/
-  avatar.png
+  avatar.webp
   icon.png
   banners/
     hedwig.jpg
