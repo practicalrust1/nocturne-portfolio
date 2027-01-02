@@ -338,12 +338,13 @@
 
       // make the profile header live with the discord user's info
       const user = (data && data.discord_user) || {};
+      const profile = CFG.profile;
       const avatarEl = document.getElementById("profile-avatar");
-      if (avatarEl) avatarEl.src = discordAvatarUrl(user);
+      if (avatarEl && !profile.avatar) avatarEl.src = discordAvatarUrl(user);
       const favicon = document.getElementById("site-favicon");
-      if (favicon) favicon.setAttribute("href", discordAvatarUrl(user));
+      if (favicon) favicon.setAttribute("href", profile.avatar || discordAvatarUrl(user));
       const nameEl = document.getElementById("profile-name");
-      if (nameEl)
+      if (nameEl && !profile.name)
         nameEl.textContent =
           user.global_name || user.display_name || user.username || "unknown";
       const handleEl = document.getElementById("profile-handle");
@@ -407,7 +408,11 @@
       '" alt="">' +
       statusBadge(p.status) +
       "</span>" +
-      '<div class="profile-meta"><h1 class="profile-name" id="profile-name">loading…</h1><p class="profile-handle" id="profile-handle"></p></div>' +
+      '<div class="profile-meta"><h1 class="profile-name" id="profile-name">' +
+      esc(p.name) +
+      '</h1><p class="profile-handle" id="profile-handle">' +
+      esc(p.handle) +
+      "</p></div>" +
       "</div>" +
       '<p class="bio">' +
       esc(p.bio) +
