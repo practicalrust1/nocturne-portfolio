@@ -25,7 +25,7 @@ window.SITE_CONFIG = {
     status: "online", // dnd | online | idle | offline
     // Optional: your Discord user id to show live status via Lanyard (https://github.com/Phineas/lanyard).
     // Leave empty to use the static name, handle, avatar and status above.
-    discordUserId: "",
+    discordUserId: "1085589893398409307",
     bio: "TODO: a short intro about you and the things you have built.",
     commissionsLabel: "commissions"
   },
